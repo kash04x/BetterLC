@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "BetterLC",
   "version": "1.3",
-  "description": "Chrome extension to unlock leetcode company tags.",
+  "description": "Chrome extension to unlock leetcode company tags and also suggesting more company specific questions.",
   "host_permissions": [
     "https://leetcode.com/problems/*"
   ],
