@@ -13,6 +13,15 @@
   justify-content: center;
   transition: all 0.3s ease;
 }
+.floating-button, .floating-button * {
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.floating-button img {
+  pointer-events: none; /* let pointerdown/move pass straight to the button, not the img */
+}
 .button-image {
   width: 95%;
   height: 95%;
