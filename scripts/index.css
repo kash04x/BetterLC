@@ -1,76 +1,160 @@
+:root {
+  --fb-size: 45px;
+  --fb-offset-top: 20vh;
+  --fb-offset-right: 25px;
+  --fb-bg: rgba(40, 40, 40, 0.72);
+  --fb-bg-hover: rgba(55, 55, 55, 0.9);
+  --fb-border: rgba(255, 255, 255, 0.25);
+  --fb-glow: 0 0 8px rgba(255, 255, 255, 0.6);
+  --fb-radius: 50%;
+  --fb-ease: 0.3s ease;
+
+  --tt-bg: rgba(30, 30, 30, 0.94);
+  --tt-fg: #fff;
+  --tt-border: rgba(255, 255, 255, 0.28);
+  --tt-gap: 14px;
+  --tt-pad: 10px;
+  --tt-radius: 6px;
+
+  --chip-bg: rgba(255, 255, 255, 0.06);
+  --chip-border: rgba(255, 255, 255, 0.2);
+  --chip-fg: #fff;
+  --chip-radius: 4px;
+}
+
 .floating-button {
   position: fixed;
-  top: 20vh;
-  right: 25px;
-  width: 45px;
-  height: 45px;
-  border-radius: 50%;
-  background-color: rgba(40, 40, 40, 0.8);
-  box-shadow: 0 0 5px #fff;
+  top: var(--fb-offset-top);
+  right: var(--fb-offset-right);
+  width: var(--fb-size);
+  height: var(--fb-size);
+  border-radius: var(--fb-radius);
+  background-color: var(--fb-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: var(--fb-glow);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.3s ease;
+  overflow: hidden;
+  transition: background-color var(--fb-ease), box-shadow var(--fb-ease), transform var(--fb-ease);
+  border: 1px solid var(--fb-border);
 }
+
+.floating-button:hover,
+.floating-button:focus-visible {
+  background-color: var(--fb-bg-hover);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.8);
+  outline: none;
+}
+
+.floating-button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
 .button-image {
-  width: 95%;
-  height: 95%;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  border-radius: 50%;
-  padding: 5%;
+  border-radius: var(--fb-radius);
+  display: block;
+  pointer-events: none;
 }
+
+/* ---------- Tooltip ---------- */
 .tooltip {
   position: absolute;
-  right: 70px;
-  top: 0;
-  padding: 10px;
-  background-color: rgba(51, 51, 51, 0.8);
-  color: #fff;
-  border-radius: 3px;
+  right: calc(100% + var(--tt-gap));
+  top: 50%;
+  transform: translate(10px, -50%);
+  padding: var(--tt-pad);
+  background-color: var(--tt-bg);
+  color: var(--tt-fg);
+  border-radius: var(--tt-radius);
+  border: 1px solid var(--tt-border);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s 0.3s;
+  pointer-events: none;
+
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(120px, max-content));
   grid-auto-rows: max-content;
-  gap: 5px;
+  gap: 6px;
+
   max-height: 60vh;
   max-width: 50vw;
   box-sizing: border-box;
-  transform: translateX(10px);
   overflow-y: auto;
   overflow-x: hidden;
+
+  transition:
+    opacity var(--fb-ease),
+    transform var(--fb-ease),
+    visibility 0s linear var(--fb-ease);
 }
-.floating-button:hover .tooltip {
-  transform: translateX(0);
-  opacity: 1;
-  visibility: visible;
-  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s 0s;
+
+/* Only enable hover behavior on devices that actually hover */
+@media (hover: hover) {
+  .floating-button:hover .tooltip,
+  .floating-button:focus-within .tooltip {
+    transform: translate(0, -50%);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      opacity var(--fb-ease),
+      transform var(--fb-ease),
+      visibility 0s;
+  }
 }
+
+/* Subtle scrollbar */
+.tooltip::-webkit-scrollbar {
+  width: 6px;
+}
+.tooltip::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 3px;
+}
+.tooltip {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+
+/* ---------- Company chips ---------- */
 .company {
   padding: 5px 8px;
   font-size: 13px;
-  color: #fff;
-  background-color: rgba(40, 40, 40, 0.2);
-  border-radius: 3px;
-  border: 1px solid #ffffff33;
+  color: var(--chip-fg);
+  background-color: var(--chip-bg);
+  border: 1px solid var(--chip-border);
+  border-radius: var(--chip-radius);
   text-align: center;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   max-width: 180px;
-  position: relative;
   cursor: default;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
+.company:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+/* ---------- Expansion overlay ---------- */
 .company-expansion-overlay {
   position: fixed;
-  background-color: rgba(40, 40, 40, 0.98);
-  color: #fff;
+  background-color: var(--tt-bg);
+  color: var(--tt-fg);
   padding: 8px 12px;
-  border-radius: 3px;
-  border: 1px solid #ffffff55;
+  border-radius: var(--chip-radius);
+  border: 1px solid var(--tt-border);
   white-space: nowrap;
   z-index: 10000;
   font-size: 13px;
@@ -78,4 +162,12 @@
   pointer-events: none;
   min-width: 164px;
   text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-button,
+  .tooltip,
+  .company {
+    transition: none;
+  }
 }
